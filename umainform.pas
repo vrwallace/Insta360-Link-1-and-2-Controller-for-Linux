@@ -334,9 +334,9 @@ begin
   // === Form setup ===
   Caption := 'Insta360 Link Controller for Linux';
   Width := 1450;
-  Height := 900;
-  Constraints.MinWidth := 1280;
-  Constraints.MinHeight := 820;
+  Height := 800;
+  Constraints.MinWidth := 1420;
+  Constraints.MinHeight := 780;
   Position := poScreenCenter;
 
   // === TOP: Device bar ===
@@ -437,7 +437,7 @@ begin
   // Modes group
   grpModes := TGroupBox.Create(Self);
   grpModes.Parent := pnlLeft;
-  grpModes.SetBounds(4, 252, 252, 330);
+  grpModes.SetBounds(4, 252, 252, 270);
   grpModes.Caption := ' Camera Modes ';
 
   Y := 20;
@@ -491,7 +491,7 @@ begin
 
   grpImage := TGroupBox.Create(Self);
   grpImage.Parent := pnlCenter;
-  grpImage.SetBounds(4, 4, 370, 344);
+  grpImage.SetBounds(4, 4, 370, 296);
   grpImage.Caption := ' Image Controls ';
 
   Y := 20;
@@ -552,7 +552,7 @@ begin
   // Exposure
   grpExposure := TGroupBox.Create(Self);
   grpExposure.Parent := pnlCenter;
-  grpExposure.SetBounds(4, 356, 370, 120);
+  grpExposure.SetBounds(4, 308, 370, 144);
   grpExposure.Caption := ' Exposure ';
 
   chkAutoExposure := TCheckBox.Create(Self);
@@ -570,7 +570,7 @@ begin
   // Focus
   grpFocus := TGroupBox.Create(Self);
   grpFocus.Parent := pnlCenter;
-  grpFocus.SetBounds(4, 484, 370, 120);
+  grpFocus.SetBounds(4, 460, 370, 144);
   grpFocus.Caption := ' Focus ';
 
   chkAutoFocus := TCheckBox.Create(Self);
@@ -635,41 +635,41 @@ begin
   pnlRight.BevelOuter := bvNone;
 
   grpPresets := TGroupBox.Create(Self);
-  grpPresets.Parent := pnlRight;
-  grpPresets.SetBounds(4, 4, 302, 304);
+  grpPresets.Parent := pnlCenter;
+  grpPresets.SetBounds(382, 392, 456, 328);
   grpPresets.Caption := ' Preset Positions ';
 
   for i := 0 to 5 do
   begin
     edtPresetName[i] := TEdit.Create(Self);
     edtPresetName[i].Parent := grpPresets;
-    edtPresetName[i].SetBounds(10, 30 + i * 42, 108, 30);
+    edtPresetName[i].SetBounds(10, 30 + i * 42, 262, 30);
     edtPresetName[i].Text := Format('Preset %d', [i]);
 
-    btnPresetRecall[i] := MakeButton(grpPresets, 124, 28 + i * 42, 78, 32,
+    btnPresetRecall[i] := MakeButton(grpPresets, 278, 28 + i * 42, 78, 32,
       'Recall', @PresetRecallClick);
     btnPresetRecall[i].Tag := i;
 
-    btnPresetSave[i] := MakeButton(grpPresets, 208, 28 + i * 42, 80, 32,
+    btnPresetSave[i] := MakeButton(grpPresets, 362, 28 + i * 42, 80, 32,
       'Save', @PresetSaveClick);
     btnPresetSave[i].Tag := i;
   end;
 
   grpLog := TGroupBox.Create(Self);
   grpLog.Parent := pnlRight;
-  grpLog.SetBounds(4, 316, 302, 500);
+  grpLog.SetBounds(4, 4, 302, 716);
   grpLog.Caption := ' Activity Log ';
 
   memoLog := TMemo.Create(Self);
   memoLog.Parent := grpLog;
-  memoLog.SetBounds(8, 28, 286, 410);
+  memoLog.SetBounds(8, 28, 286, 602);
   memoLog.ReadOnly := True;
   memoLog.ScrollBars := ssVertical;
   memoLog.Font.Name := 'Monospace';
   memoLog.Font.Size := 8;
 
-  btnClearLog := MakeButton(grpLog, 8, 448, 90, 32, 'Clear Log', @ClearLogClick);
-  btnScanXU := MakeButton(grpLog, 106, 448, 90, 32, 'Read XU', @ScanXUClick);
+  btnClearLog := MakeButton(grpLog, 8, 640, 90, 32, 'Clear Log', @ClearLogClick);
+  btnScanXU := MakeButton(grpLog, 106, 640, 90, 32, 'Read XU', @ScanXUClick);
 end;
 
 { ===== Device Management ===== }
