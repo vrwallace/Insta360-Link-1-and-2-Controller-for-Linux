@@ -108,20 +108,20 @@ insta360link/
 
 - **Linux** (tested on Ubuntu 22.04+, Debian, Fedora, Arch)
 - **Free Pascal Compiler** (fpc 3.2.2+)
-- **Lazarus IDE** (3.0+) with its **GTK2 LCL widgetset** — for the GUI application
+- **Lazarus IDE** (3.0+) with its **Qt6 LCL widgetset** — for the GUI application
 - **Insta360 Link** webcam connected via USB
 
 ### Install Free Pascal & Lazarus
 
 ```bash
 # Ubuntu/Debian
-sudo apt install fpc lazarus lcl-gtk2
+sudo apt install fpc lazarus lcl-qt6
 
 # Fedora
-sudo dnf install fpc lazarus
+sudo dnf install fpc lazarus lazarus-lcl-qt6
 
 # Arch
-sudo pacman -S fpc lazarus
+sudo pacman -S fpc lazarus-qt6
 ```
 
 ## Building
@@ -130,10 +130,10 @@ sudo pacman -S fpc lazarus
 
 ```bash
 # Option 1: Open in Lazarus IDE
-lazbuild --widgetset=gtk2 insta360linkgui.lpi
+lazbuild --widgetset=qt6 insta360linkgui.lpi
 
 # Option 2: Command-line build
-lazbuild --build-mode=Release --widgetset=gtk2 insta360linkgui.lpi
+lazbuild --build-mode=Release --widgetset=qt6 insta360linkgui.lpi
 ```
 
 The included `Makefile` builds both the GUI and the CLI tool:
@@ -142,7 +142,7 @@ The included `Makefile` builds both the GUI and the CLI tool:
 # Build both GUI and CLI tool
 make all
 
-# Build only GUI (release mode with GTK2 widgetset)
+# Build only GUI (release mode with Qt6 widgetset)
 make release
 
 # Build only CLI tool
@@ -399,7 +399,7 @@ Run the hardware-independent regression suite with:
 make test
 ```
 
-It requires Python 3, FPC, Lazarus, Xvfb (`xvfb-run`), and the LCL `nogui` and `gtk2` widgetsets. Tests build in a
+It requires Python 3, FPC, Lazarus, Xvfb (`xvfb-run`), and the LCL `nogui` and `qt6` widgetsets. Tests build in a
 temporary directory, use fake ioctl responses and mapped temporary files, and
 never open a video device. They cover CLI validation/status, controller failure
 paths, preset merging/concurrent writers, bounded preview and error handling,

@@ -334,9 +334,9 @@ begin
   // === Form setup ===
   Caption := 'Insta360 Link Controller for Linux';
   Width := 1450;
-  Height := 900;
+  Height := 920;
   Constraints.MinWidth := 1280;
-  Constraints.MinHeight := 820;
+  Constraints.MinHeight := 912;
   Position := poScreenCenter;
 
   // === TOP: Device bar ===
@@ -437,7 +437,7 @@ begin
   // Modes group
   grpModes := TGroupBox.Create(Self);
   grpModes.Parent := pnlLeft;
-  grpModes.SetBounds(4, 252, 252, 330);
+  grpModes.SetBounds(4, 252, 252, 270);
   grpModes.Caption := ' Camera Modes ';
 
   Y := 20;
@@ -491,7 +491,7 @@ begin
 
   grpImage := TGroupBox.Create(Self);
   grpImage.Parent := pnlCenter;
-  grpImage.SetBounds(4, 4, 370, 344);
+  grpImage.SetBounds(4, 4, 370, 296);
   grpImage.Caption := ' Image Controls ';
 
   Y := 20;
@@ -552,7 +552,7 @@ begin
   // Exposure
   grpExposure := TGroupBox.Create(Self);
   grpExposure.Parent := pnlCenter;
-  grpExposure.SetBounds(4, 356, 370, 120);
+  grpExposure.SetBounds(4, 308, 370, 144);
   grpExposure.Caption := ' Exposure ';
 
   chkAutoExposure := TCheckBox.Create(Self);
@@ -570,7 +570,7 @@ begin
   // Focus
   grpFocus := TGroupBox.Create(Self);
   grpFocus.Parent := pnlCenter;
-  grpFocus.SetBounds(4, 484, 370, 120);
+  grpFocus.SetBounds(4, 460, 370, 144);
   grpFocus.Caption := ' Focus ';
 
   chkAutoFocus := TCheckBox.Create(Self);
@@ -636,7 +636,7 @@ begin
 
   grpPresets := TGroupBox.Create(Self);
   grpPresets.Parent := pnlRight;
-  grpPresets.SetBounds(4, 4, 302, 304);
+  grpPresets.SetBounds(4, 4, 302, 328);
   grpPresets.Caption := ' Preset Positions ';
 
   for i := 0 to 5 do
@@ -657,7 +657,7 @@ begin
 
   grpLog := TGroupBox.Create(Self);
   grpLog.Parent := pnlRight;
-  grpLog.SetBounds(4, 316, 302, 500);
+  grpLog.SetBounds(4, 340, 302, 524);
   grpLog.Caption := ' Activity Log ';
 
   memoLog := TMemo.Create(Self);

@@ -81,15 +81,15 @@ with tempfile.TemporaryDirectory(prefix='pro3-tests-') as td:
     shutil.copy2(ROOT / 'umainform.lfm', work)
     project = (work / 'preview_tests.lpi').read_text()
     (work / 'gui_controls_tests.lpi').write_text(project.replace('preview_tests', 'gui_controls_tests').replace('preview-units', 'gui-units'))
-    run(['lazbuild', '--widgetset=gtk2', 'gui_controls_tests.lpi'], work, env)
+    run(['lazbuild', '--widgetset=qt6', 'gui_controls_tests.lpi'], work, env)
     print(run(['xvfb-run', '-a', './gui_controls_tests'], work, env).stdout, end='')
     clean_root = work / 'clean-project'
     (clean_root / 'scripts').mkdir(parents=True)
-    (clean_root / 'lib/x86_64-linux/gtk2').mkdir(parents=True)
+    (clean_root / 'lib/x86_64-linux/qt6').mkdir(parents=True)
     shutil.copy2(ROOT / 'scripts/clean.py', clean_root / 'scripts/clean.py')
     for name in ('insta360linkgui', 'linkctl', 'sample.o', 'sample.ppu',
-                 'lib/x86_64-linux/gtk2/umainform.o',
-                 'lib/x86_64-linux/gtk2/insta360linkgui.compiled'):
+                 'lib/x86_64-linux/qt6/umainform.o',
+                 'lib/x86_64-linux/qt6/insta360linkgui.compiled'):
         (clean_root / name).touch()
     for name in ('umainform.pas', 'insta360linkgui.res', 'umainform.lfm'):
         (clean_root / name).write_text('preserve source/resource')
