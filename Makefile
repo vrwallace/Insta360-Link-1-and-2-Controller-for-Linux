@@ -3,7 +3,7 @@
 LAZBUILD ?= lazbuild
 FPC ?= fpc
 PROJECT := insta360linkgui.lpi
-WIDGETSET := gtk2
+WIDGETSET := qt6
 
 all: release cli
 
